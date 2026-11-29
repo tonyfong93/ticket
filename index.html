@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket purchase assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">HK TICKETING · PURCHASE ASSISTANT</p>
+      <h1>Plan your ticket purchase</h1>
+      <p>Choose your preferences and review them before continuing to HK Ticketing.</p>
+    </header>
+
+    <section class="notice" aria-label="How this works">
+      <strong>You are in control</strong>
+      <p>This assistant does not check availability, reserve tickets, or make purchases. You will need to select tickets and complete checkout on HK Ticketing.</p>
+    </section>
+
+    <form id="preferences">
+      <h2>Ticket preferences</h2>
+      <p class="subtle">These preferences are for your reference only and are not sent to HK Ticketing.</p>
+
+      <label for="event">Event</label>
+      <input id="event" value="HK Ticketing event 50000001845001" readonly>
+
+      <div class="grid">
+        <div>
+          <label for="date">Preferred performance date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div>
+          <label for="quantity">Number of tickets</label>
+          <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+        </div>
+      </div>
+
+      <label for="seating">Preferred seating or price category</label>
+      <input id="seating" name="seating" type="text" maxlength="120" placeholder="e.g. seated, any category" required>
+
+      <label for="budget">Maximum total price (HKD)</label>
+      <input id="budget" name="budget" type="number" min="1" step="0.01" inputmode="decimal" placeholder="Your maximum including fees" required>
+      <p class="hint">Check the final price and fees on HK Ticketing before paying.</p>
+
+      <button type="submit">Review preferences <span aria-hidden="true">→</span></button>
+    </form>
+  </main>
+
+  <dialog id="confirmation" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <p class="eyebrow">REVIEW BEFORE CONTINUING</p>
+      <h2 id="dialog-title">Confirm your preferences</h2>
+      <p>Use these details when selecting tickets on HK Ticketing.</p>
+      <dl>
+        <div><dt>Event</dt><dd>HK Ticketing event 50000001845001</dd></div>
+        <div><dt>Date</dt><dd id="summary-date"></dd></div>
+        <div><dt>Tickets</dt><dd id="summary-quantity"></dd></div>
+        <div><dt>Seating / category</dt><dd id="summary-seating"></dd></div>
+        <div><dt>Maximum total</dt><dd id="summary-budget"></dd></div>
+      </dl>
+      <p class="hint">Your preferences will not be transferred. You must select tickets, verify the total, and pay on the official site.</p>
+      <div class="actions">
+        <button id="back" class="secondary" type="button">Go back</button>
+        <a class="button" id="continue" href="https://hkt.hkticketing.com/hant/#/allEvents/detail?projectId=50000001845001" target="_blank" rel="noopener noreferrer">Confirm &amp; open HK Ticketing ↗</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
