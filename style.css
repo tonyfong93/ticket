@@ -1,0 +1,42 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17233c;
+  background: #f3f5fa;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin-bottom: 12px; }
+h2 { font-size: 1.3rem; margin-bottom: 6px; }
+header > p:last-child, .subtle, .hint { color: #52617a; }
+.eyebrow { color: #4a55b4; font-size: .75rem; font-weight: 750; letter-spacing: .12em; }
+.notice, form { border-radius: 14px; padding: 24px; }
+.notice { background: #e9edff; margin: 28px 0 20px; }
+.notice p { margin: 6px 0 0; }
+form { background: white; box-shadow: 0 8px 30px #1c2a4610; }
+label { display: block; font-size: .9rem; font-weight: 650; margin: 18px 0 6px; }
+input { width: 100%; padding: 12px; font: inherit; color: inherit; border: 1px solid #b9c3d4; border-radius: 7px; }
+input[readonly] { background: #f5f6f9; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #8195ff; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hint { font-size: .85rem; margin: 8px 0 20px; }
+button, .button { display: inline-block; border: 0; border-radius: 7px; background: #3448b8; color: white; font: inherit; font-weight: 650; padding: 12px 18px; text-decoration: none; cursor: pointer; text-align: center; }
+button:hover, .button:hover { background: #263795; }
+.secondary { background: #e9edf4; color: #17233c; }
+.secondary:hover { background: #dce2ed; }
+dialog { max-width: 550px; width: calc(100% - 32px); border: 0; border-radius: 14px; padding: 0; color: inherit; }
+dialog::backdrop { background: #121b31aa; }
+.dialog-content { padding: 28px; }
+dl { border-top: 1px solid #e3e7ef; }
+dl div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e3e7ef; padding: 10px 0; }
+dt { color: #52617a; }
+dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+@media (max-width: 500px) {
+  main { padding-top: 32px; }
+  .grid { grid-template-columns: 1fr; gap: 0; }
+  .actions > * { width: 100%; }
+}
